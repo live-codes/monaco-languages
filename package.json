@@ -1,6 +1,6 @@
 {
   "name": "@live-codes/monaco-languages",
-  "version": "0.3.13",
+  "version": "0.3.14",
   "description": "Language support for Monaco Editor",
   "repository": {
     "url": "https://github.com/live-codes/monaco-languages"
@@ -42,6 +42,7 @@
     "objc": "./dist/objc.js",
     "objcpp": "./dist/objcpp.js",
     "ocaml": "./dist/ocaml.js",
+    "odin": "./dist/odin.js",
     "pascal": "./dist/pascal.js",
     "php": "./dist/php.js",
     "prolog": "./dist/prolog.js",

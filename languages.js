@@ -50,6 +50,7 @@ export const languages = [
   { id: "objc", name: "Objective-C" },
   { id: "objcpp", name: "Objective-C++" },
   { id: "ocaml", name: "OCaml" },
+  { id: "odin", name: "Odin" },
   { id: "pascal", name: "Pascal" },
   { id: "php", name: "PHP" },
   { id: "prolog", name: "Prolog" },
@@ -977,6 +978,80 @@ let () =
   shapes
   |> List.map (fun s -> Printf.sprintf "%s: %.2f" (describe s) (area s))
   |> List.iter print_endline
+`,
+
+  odin: `package main
+
+import "core:fmt"
+import "core:strings"
+
+Vector2 :: struct {
+	x, y: f32,
+}
+
+Circle :: struct {
+	radius: f32,
+}
+
+Rectangle :: struct {
+	width, height: f32,
+}
+
+Shape :: union {
+	Circle,
+	Rectangle,
+}
+
+Color :: enum {
+	Red,
+	Green,
+	Blue,
+}
+
+Flags :: bit_set[Color]
+
+Direction :: enum {North, East, South, West}
+
+area :: proc(shape: Shape) -> f32 {
+	switch s in shape {
+	case Circle:
+		return 3.14159 * s.radius * s.radius
+	case Rectangle:
+		return s.width * s.height
+	}
+	return 0
+}
+
+add :: proc(a, b: int) -> int {
+	return a + b
+}
+
+main :: proc() {
+	shapes := []Shape{
+		Circle{radius = 1.5},
+		Rectangle{width = 3, height = 4},
+	}
+
+	for shape in shapes {
+		fmt.printf("area = %.2f\\n", area(shape))
+	}
+
+	v := Vector2{1, 2}
+	total := add(int(v.x), int(v.y))
+	fmt.println("total =", total)
+
+	names := []string{"odin", "monaco", "editor"}
+	joined := strings.join(names, ", ")
+	fmt.println(strings.to_upper(joined))
+
+	flags: Flags
+	flags += {.Red, .Blue}
+	fmt.println(.Red in flags)
+
+	for dir in Direction {
+		fmt.println(dir)
+	}
+}
 `,
 
   pascal: `program Demo;
