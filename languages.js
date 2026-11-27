@@ -66,6 +66,8 @@ export const languages = [
   { id: "rust", name: "Rust" },
   { id: "scala", name: "Scala" },
   { id: "scheme", name: "Scheme" },
+  { id: "self", name: "Self" },
+  { id: "smalltalk", name: "Smalltalk" },
   { id: "sql", name: "SQL" },
   { id: "svelte", name: "Svelte" },
   { id: "swift", name: "Swift" },
@@ -1484,6 +1486,138 @@ object Demo:
   (newline))
 
 (main)
+`,
+
+  self: `"Self demonstration: prototypes, slots, methods, blocks and messages."
+
+_AddSlots: (|
+    "A two-dimensional point."
+    point = (|
+        parent* = traits clonable.
+        x <- 0.
+        y <- 0.
+        x: aX Y: aY = ( x: aX. y: aY. self ).
+        printString = ( '(', x printString, ', ', y printString, ')' ).
+    |).
+
+    "The root of a small shape hierarchy."
+    shape = (|
+        name = 'shape'.
+        area = ( 0 ).
+        describe = ( name, ' with area ', area printString ).
+    |).
+
+    circle = (|
+        parent* = shape.
+        name = 'circle'.
+        radius <- 1.
+        area = ( 3.141592653589793 * radius * radius ).
+    |).
+
+    rectangle = (|
+        parent* = shape.
+        name = 'rectangle'.
+        width <- 0.
+        height <- 0.
+        area = ( width * height ).
+    |).
+|).
+
+"Create and describe a point."
+p: point copy.
+p x: 3 Y: 4.
+('point = ', p printString) printLine.
+
+"Create a circle and a rectangle."
+c: circle copy.
+c radius: 2.
+c describe printLine.
+
+r: rectangle copy.
+r width: 3 Height: 4.
+r describe printLine.
+
+"Sum the squares of 1 through 5 using a block."
+total: 0.
+1 to: 5 Do: [| :i | total: total + (i * i)].
+('sum of squares = ', total printString) printLine.
+
+"Numbers in another base and a conditional."
+mask: 16rFF.
+(mask > 200) ifTrue: ['large'] False: ['small'].
+('mask = ', mask printString) printLine.
+`,
+
+  smalltalk: `"Smalltalk demonstration: messages, blocks, collections and exceptions."
+
+Object subclass: #Shape
+	instanceVariableNames: 'name'
+	classVariableNames: ''
+	package: 'Demo'.
+
+Shape >> initialize: aName
+	"Set the shape's name."
+	name := aName.
+	^ self
+
+Shape >> name
+	^ name
+
+Shape >> area
+	"Subclasses answer their own area."
+	^ self subclassResponsibility
+
+Shape >> describe
+	^ name , ' with area ' , area printString
+
+Shape subclass: #Circle
+	instanceVariableNames: 'radius'
+	classVariableNames: ''
+	package: 'Demo'.
+
+Circle >> initialize: aRadius
+	name := 'circle'.
+	radius := aRadius.
+	^ self
+
+Circle >> area
+	^ Float pi * radius squared
+
+Shape subclass: #Rectangle
+	instanceVariableNames: 'width height'
+	classVariableNames: ''
+	package: 'Demo'.
+
+Rectangle >> initialize: aWidth height: aHeight
+	name := 'rectangle'.
+	width := aWidth.
+	height := aHeight.
+	^ self
+
+Rectangle >> area
+	^ width * height
+
+| shapes total |
+shapes := OrderedCollection new.
+shapes add: (Circle new: 1.5).
+3 timesRepeat: [ shapes add: (Rectangle new: 2 height: 3) ].
+
+total := shapes
+	inject: 0
+	into: [ :sum :shape |
+		Transcript showln: shape describe.
+		sum + shape area ].
+
+Transcript showln: 'total area = ' , total printString.
+
+#( 1 2 3 4 5 ) do: [ :each |
+	(each even)
+		ifTrue: [ Transcript showln: each printString , ' is even' ]
+		ifFalse: [ Transcript showln: each printString , ' is odd' ] ].
+
+[ 1 / 0 ]
+	on: ZeroDivide
+	do: [ :error | Transcript showln: 'caught: ' , error messageText ].
 `,
 
   sql: `WITH monthly_sales AS (

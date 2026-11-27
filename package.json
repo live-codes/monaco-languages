@@ -1,6 +1,6 @@
 {
   "name": "@live-codes/monaco-languages",
-  "version": "0.3.15",
+  "version": "0.3.16",
   "description": "Language support for Monaco Editor",
   "repository": {
     "url": "https://github.com/live-codes/monaco-languages"
@@ -58,6 +58,8 @@
     "rust": "./dist/rust.js",
     "scala": "./dist/scala.js",
     "scheme": "./dist/scheme.js",
+    "self": "./dist/self.js",
+    "smalltalk": "./dist/smalltalk.js",
     "sql": "./dist/sql.js",
     "svelte": "./dist/svelte.js",
     "swift": "./dist/swift.js",
