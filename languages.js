@@ -38,6 +38,7 @@ export const languages = [
   { id: "haskell", name: "Haskell" },
   { id: "haxe", name: "Haxe" },
   { id: "imba", name: "Imba" },
+  { id: "io", name: "Io" },
   { id: "janet", name: "Janet" },
   { id: "java", name: "Java" },
   { id: "json5", name: "JSON5" },
@@ -730,6 +731,73 @@ class Person {
 			<button @click=@count++> "+1"
 
 imba.mount <App>
+`,
+
+  io: `// Io: prototypes, messages and closures.
+
+Shape := Object clone do(
+    name := "shape"
+
+    area := method(
+        Exception raise("area is not implemented")
+    )
+
+    describe := method(
+        "#{name} has area #{area}" interpolate
+    )
+)
+
+Rectangle := Shape clone do(
+    width := 0
+    height := 0
+
+    withSize := method(w, h,
+        self clone do(
+            width = w
+            height = h
+        )
+    )
+
+    area := method(width * height)
+)
+
+Square := Rectangle clone do(
+    side := 0
+
+    withSide := method(s,
+        self clone do(
+            side = s
+            width = s
+            height = s
+        )
+    )
+)
+
+shapes := list(
+    Rectangle withSize(3, 4),
+    Square withSide(5),
+    Rectangle withSize(2, 7)
+)
+
+total := shapes map(shape, shape area) reduce(+)
+writeln("total area: ", total)
+
+shapes foreach(shape, writeln(shape describe))
+
+names := list("ada", "alan", "grace")
+uppercase := names map(name, name asUppercase)
+writeln(uppercase join(", "))
+
+for(i, 1, 3, writeln("count: ", i))
+
+counter := 0
+while(counter < 3,
+    counter = counter + 1
+    writeln("tick ", counter)
+)
+
+squares := list(1, 2, 3, 4, 5) map(n, n * n)
+writeln("squares: ", squares join(" "))
 `,
 
   janet: `# Janet: closures, destructuring and the core library.
