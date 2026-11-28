@@ -1,6 +1,6 @@
 {
   "name": "@live-codes/monaco-languages",
-  "version": "0.3.17",
+  "version": "0.3.18",
   "description": "Language support for Monaco Editor",
   "repository": {
     "url": "https://github.com/live-codes/monaco-languages"
@@ -36,6 +36,7 @@
     "json5": "./dist/json5.js",
     "julia": "./dist/julia.js",
     "kotlin": "./dist/kotlin.js",
+    "latex": "./dist/latex.js",
     "lean": "./dist/lean.js",
     "lua": "./dist/lua.js",
     "minizinc": "./dist/minizinc.js",

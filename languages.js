@@ -44,6 +44,7 @@ export const languages = [
   { id: "json5", name: "JSON5" },
   { id: "julia", name: "Julia" },
   { id: "kotlin", name: "Kotlin" },
+  { id: "latex", name: "LaTeX" },
   { id: "lean", name: "Lean 4" },
   { id: "lua", name: "Lua" },
   { id: "minizinc", name: "MiniZinc" },
@@ -930,6 +931,107 @@ fun main() {
         .sortedBy(Person::name)
         .forEach { println("\${it.name} is \${it.age}") }
 }
+`,
+
+  latex: `\\documentclass[11pt,a4paper]{article}
+
+\\usepackage{amsmath}
+\\usepackage{amssymb}
+\\usepackage{graphicx}
+\\usepackage{hyperref}
+\\usepackage{xcolor}
+
+\\newcommand{\\R}{\\mathbb{R}}
+\\newcommand{\\norm}[1]{\\left\\lVert #1 \\right\\rVert}
+
+% A short tour of LaTeX: sections, cross-references, lists,
+% figures, tables and display math. Press Ctrl+Space to complete.
+\\title{A Short LaTeX Tour}
+\\author{Monaco Languages}
+\\date{\\today}
+
+\\begin{document}
+\\maketitle
+\\tableofcontents
+
+\\section{Introduction}
+\\label{sec:intro}
+
+LaTeX is a typesetting system for technical documents. This paragraph
+contains \\textbf{bold}, \\textit{italic}, \\emph{emphasised} and
+\\texttt{monospaced} text, a footnote\\footnote{Like this one.} and a
+hyperlink such as \\href{https://www.latex-project.org}{latex-project.org}.
+
+\\subsection{Lists}
+\\label{sec:lists}
+
+\\begin{itemize}
+  \\item Inline math: $a^2 + b^2 = c^2$.
+  \\item Display math:
+    \\[
+      \\int_{0}^{1} x^2 \\, dx = \\frac{1}{3}.
+    \\]
+  \\item A citation \\cite{knuth1984} and a reference to
+    Section~\\ref{sec:math}.
+\\end{itemize}
+
+\\subsection{Code}
+\\label{sec:code}
+
+\\begin{verbatim}
+\\command{not typeset} % this is literal text
+\\end{verbatim}
+
+\\section{Mathematics}
+\\label{sec:math}
+
+The real vector space $\\R^n$ with the norm $\\norm{x} = \\sqrt{\\sum_{i=1}^{n} x_i^2}$.
+
+\\begin{equation}
+  e^{i\\pi} + 1 = 0
+  \\label{eq:euler}
+\\end{equation}
+
+Equation~\\eqref{eq:euler} is Euler's identity. The quadratic formula is
+$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}.$$
+
+\\begin{align}
+  (a + b)^2 &= a^2 + 2ab + b^2 \\\\
+  (a - b)^2 &= a^2 - 2ab + b^2
+\\end{align}
+
+\\section{Tables and figures}
+\\label{sec:tables}
+
+\\begin{table}[h]
+  \\centering
+  \\begin{tabular}{lcr}
+    \\hline
+    Name  & Value & Unit \\\\
+    \\hline
+    Speed & 9.81  & m/s  \\\\
+    Mass  & 1.00  & kg   \\\\
+    \\hline
+  \\end{tabular}
+  \\caption{A small table.}
+  \\label{tab:values}
+\\end{table}
+
+See Table~\\ref{tab:values} and Figure~\\ref{fig:example}.
+
+\\begin{figure}[h]
+  \\centering
+  \\includegraphics[width=0.5\\textwidth]{example-image}
+  \\caption{An example figure.}
+  \\label{fig:example}
+\\end{figure}
+
+\\begin{thebibliography}{9}
+  \\bibitem{knuth1984}
+  Donald E. Knuth. \\emph{The \\TeX book}. Addison-Wesley, 1984.
+\\end{thebibliography}
+
+\\end{document}
 `,
 
   lean: `import Mathlib.Tactic
