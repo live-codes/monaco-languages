@@ -71,6 +71,7 @@ export const languages = [
   { id: "sql", name: "SQL" },
   { id: "svelte", name: "Svelte" },
   { id: "swift", name: "Swift" },
+  { id: "typst", name: "Typst" },
   { id: "v", name: "V" },
   { id: "vbnet", name: "Visual Basic", module: "vb" },
   { id: "vue", name: "Vue" },
@@ -1685,6 +1686,70 @@ enum Shape {
 
 let shapes: [Shape] = [.circle(radius: 2), .rectangle(width: 3, height: 4)]
 shapes.forEach { print($0.area) }
+`,
+
+  typst: `#set page(paper: "a4", margin: (x: 2cm, y: 2.5cm))
+#set text(font: "Linux Libertine", size: 11pt)
+#set heading(numbering: "1.")
+
+= Typst demo
+
+Typst is a *markup-based* typesetting system with _scripting_ built in.
+Inline math like $x^2 + y^2 = z^2$ sits next to code such as #(1 + 2).
+
+== Features
+
+- Headings, *strong*, _emphasis_ and \`raw text\`
+- Numbered lists and term lists
++ First item
++ Second item
+
+/ Typst: a markup language
+/ Rust: the implementation language
+
+== Math
+
+$ sum_(i=1)^n i = (n (n + 1)) / 2 $
+
+$ f(x) = cases(
+  1 & "if" x > 0,
+  0 & "otherwise",
+) $
+
+== Code
+
+#let greet(name) = [Hello, #name!]
+
+#let shapes = (
+  (kind: "circle", radius: 2.0),
+  (kind: "rect", width: 3.0, height: 4.0),
+)
+
+#for shape in shapes [
+  #if shape.kind == "circle" [
+    Circle with area #calc.round(math.pi * shape.radius * shape.radius, digits: 2)
+  ] else [
+    Rectangle with area #(shape.width * shape.height)
+  ]
+]
+
+#figure(
+  rect(width: 100%, height: 40pt, fill: luma(235))[A placeholder],
+  caption: [An example figure.],
+) <fig-demo>
+
+As shown in @fig-demo, Typst handles figures natively.
+
+#show heading: it => [
+  #set text(size: 1.3em, weight: "bold")
+  #it.body
+]
+
+\`\`\`rust
+fn main() {
+    println!("Hello from raw block");
+}
+\`\`\`
 `,
 
   v: `import math

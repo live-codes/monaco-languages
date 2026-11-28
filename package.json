@@ -1,6 +1,6 @@
 {
   "name": "@live-codes/monaco-languages",
-  "version": "0.3.16",
+  "version": "0.3.17",
   "description": "Language support for Monaco Editor",
   "repository": {
     "url": "https://github.com/live-codes/monaco-languages"
@@ -63,6 +63,7 @@
     "sql": "./dist/sql.js",
     "svelte": "./dist/svelte.js",
     "swift": "./dist/swift.js",
+    "typst": "./dist/typst.js",
     "v": "./dist/v.js",
     "vb": "./dist/vb.js",
     "vue": "./dist/vue.js",
